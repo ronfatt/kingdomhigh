@@ -95,6 +95,8 @@ document.querySelector("[data-tour-form]")?.addEventListener("submit", (event) =
   const name = String(data.get("name") || "").trim();
   const age = String(data.get("age") || "").trim();
   const programme = String(data.get("programme") || "").trim();
+  const date = String(data.get("date") || "").trim();
+  const time = String(data.get("time") || "").trim();
   const note = String(data.get("message") || "").trim();
 
   const lines = [
@@ -104,6 +106,8 @@ document.querySelector("[data-tour-form]")?.addEventListener("submit", (event) =
     `Child's age: ${age}`,
     `Interested in: ${programme}`,
   ];
+  if (date) lines.push(`Preferred visit date: ${date}`);
+  if (time) lines.push(`Preferred visit time: ${time}`);
   if (note) lines.push(`Additional note: ${note}`);
 
   const url = `https://wa.me/60129055069?text=${encodeURIComponent(lines.join("\n"))}`;
@@ -113,3 +117,33 @@ document.querySelector("[data-tour-form]")?.addEventListener("submit", (event) =
 document.querySelectorAll("[data-year]").forEach((item) => {
   item.textContent = new Date().getFullYear();
 });
+
+const visitDate = document.querySelector("#visit-date");
+if (visitDate) visitDate.min = new Date().toISOString().split("T")[0];
+
+const mobileActions = document.querySelector("[data-mobile-actions]");
+const actionBlockers = new Set();
+
+function updateMobileActions() {
+  if (!mobileActions) return;
+  mobileActions.classList.toggle("is-ready", window.scrollY > 220);
+  mobileActions.classList.toggle("is-hidden", actionBlockers.size > 0);
+}
+
+if (mobileActions && "IntersectionObserver" in window) {
+  const actionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) actionBlockers.add(entry.target);
+      else actionBlockers.delete(entry.target);
+    });
+    updateMobileActions();
+  }, { threshold: 0.08 });
+
+  ["#tour", "#contact"].forEach((selector) => {
+    const section = document.querySelector(selector);
+    if (section) actionObserver.observe(section);
+  });
+}
+
+window.addEventListener("scroll", updateMobileActions, { passive: true });
+updateMobileActions();

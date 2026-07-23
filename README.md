@@ -30,7 +30,8 @@ Then visit `http://localhost:8080`.
     ├── images
     │   ├── favicon.svg
     │   ├── logo.svg
-    │   └── *.jpg
+    │   ├── *.jpg
+    │   └── *.webp
     └── js
         └── main.js
 ```
@@ -60,7 +61,7 @@ The first deployment can take a few minutes.
 - Page content and sections: `index.html`
 - Colours, layout and breakpoints: `assets/css/style.css`
 - Navigation, filters, FAQ, advisor and WhatsApp form: `assets/js/main.js`
-- Photos: `assets/images/`
+- Photos and mobile-optimised WebP assets: `assets/images/`
 
 To replace an image without changing HTML, keep the same filename and aspect ratio. The current academy profile image was used as a visual reference for the recreated SVG wordmark. Other education photographs are locally stored illustrative images from Unsplash and should be replaced with approved school photography before a final production launch.
 
@@ -81,5 +82,6 @@ Illustrative education photography is downloaded from [Unsplash](https://unsplas
 
 - No framework, package install or build step is required.
 - The tour form does not store data. It creates a pre-filled WhatsApp message.
-- Google Fonts are an enhancement. If unavailable, the site falls back to system fonts.
+- The mobile interface includes a scroll-aware WhatsApp / school-tour action bar.
+- Google Fonts are loaded with preconnect hints. If unavailable, the site falls back to system fonts.
 - Reduced-motion and keyboard-navigation preferences are supported.

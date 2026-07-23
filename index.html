@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,11 +8,16 @@
   <meta property="og:title" content="KINGDOMhigh Academy Puchong">
   <meta property="og:description" content="Small classes. Personal attention. Real growth.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/images/hero-classroom.jpg">
+  <meta property="og:image" content="assets/images/hero-classroom.webp">
   <title>KINGDOMhigh Academy Puchong</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/images/hero-classroom.jpg" as="image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/images/hero-classroom.webp" as="image" type="image/webp" media="(min-width: 761px)">
+  <link rel="preload" href="assets/images/hero-classroom-mobile.webp" as="image" type="image/webp" media="(max-width: 760px)">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>document.documentElement.classList.replace("no-js", "js");</script>
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -33,6 +38,11 @@
         <a href="#admissions">Admissions</a>
         <a href="#contact">Contact</a>
         <a class="button button-small button-gold" href="#tour">Book a school tour</a>
+        <div class="nav-mobile-contact">
+          <span>Need a quick answer?</span>
+          <a href="https://wa.me/60129055069" target="_blank" rel="noopener">WhatsApp +60 12-905 5069 ↗</a>
+          <a href="tel:+60129055069">Call the academy</a>
+        </div>
       </nav>
     </div>
   </header>
@@ -40,7 +50,10 @@
   <main id="main">
     <section class="hero" id="home">
       <div class="hero-media" aria-hidden="true">
-        <img src="assets/images/hero-classroom.jpg" alt="">
+        <picture>
+          <source media="(max-width: 760px)" srcset="assets/images/hero-classroom-mobile.webp" type="image/webp">
+          <img src="assets/images/hero-classroom.webp" alt="" width="1800" height="1120">
+        </picture>
       </div>
       <div class="hero-overlay"></div>
       <div class="container hero-content">
@@ -49,17 +62,20 @@
         <p class="hero-copy reveal">Preparing thoughtful, confident learners for life — not just for exams — through personalised Cambridge education.</p>
         <div class="hero-actions reveal">
           <a class="button button-gold" href="#tour">Book a school tour</a>
-          <a class="button button-ghost" href="#programmes">Explore programmes</a>
-        </div>
-        <div class="hero-proof reveal">
-          <div><strong>Preschool–Y11</strong><span>One learning journey</span></div>
-          <div><strong>Cambridge</strong><span>IGCSE pathway</span></div>
-          <div><strong>Small classes</strong><span>Personal attention</span></div>
+          <a class="button button-ghost hero-secondary" href="#programmes">Explore programmes <span>→</span></a>
         </div>
       </div>
       <a class="scroll-cue" href="#intro" aria-label="Scroll to discover">
         <span>Discover</span><i></i>
       </a>
+    </section>
+
+    <section class="trust-strip" aria-label="KINGDOMhigh key information">
+      <div class="container trust-grid">
+        <div><span>01</span><strong>Preschool–Y11</strong><small>One learning journey</small></div>
+        <div><span>02</span><strong>Cambridge pathway</strong><small>Leading towards IGCSE</small></div>
+        <div><span>03</span><strong>Small classes</strong><small>Personal attention</small></div>
+      </div>
     </section>
 
     <section class="intro section" id="intro">
@@ -167,23 +183,23 @@
         </div>
         <div class="gallery-grid">
           <figure class="gallery-card gallery-large reveal" data-category="learning">
-            <img src="assets/images/collaboration.jpg" alt="Students collaborating around a shared table" loading="lazy" width="1400" height="933">
+            <img src="assets/images/collaboration.webp" alt="Students collaborating around a shared table" loading="lazy" decoding="async" width="1400" height="933">
             <figcaption><span>Collaborative learning</span><small>Think together</small></figcaption>
           </figure>
           <figure class="gallery-card reveal" data-category="community">
-            <img src="assets/images/student-team.jpg" alt="Students enjoying time together outdoors" loading="lazy" width="1400" height="933">
+            <img src="assets/images/student-team.webp" alt="Students enjoying time together outdoors" loading="lazy" decoding="async" width="1400" height="933">
             <figcaption><span>Belonging</span><small>Grow together</small></figcaption>
           </figure>
           <figure class="gallery-card gallery-tall reveal" data-category="creativity">
-            <img src="assets/images/creative-learning.jpg" alt="A young learner enjoying a creative activity" loading="lazy" width="1400" height="2108">
+            <img src="assets/images/creative-learning.webp" alt="A young learner enjoying a creative activity" loading="lazy" decoding="async" width="1400" height="2108">
             <figcaption><span>Creative expression</span><small>Find your voice</small></figcaption>
           </figure>
           <figure class="gallery-card reveal" data-category="learning">
-            <img src="assets/images/young-learners.jpg" alt="Young learners engaged in a classroom activity" loading="lazy" width="1400" height="933">
+            <img src="assets/images/young-learners.webp" alt="Young learners engaged in a classroom activity" loading="lazy" decoding="async" width="1400" height="933">
             <figcaption><span>Curious minds</span><small>Learn by doing</small></figcaption>
           </figure>
           <figure class="gallery-card gallery-wide reveal" data-category="community">
-            <img src="assets/images/campus-life.jpg" alt="Students gathering on a bright campus" loading="lazy" width="1600" height="1048">
+            <img src="assets/images/campus-life.webp" alt="Students gathering on a bright campus" loading="lazy" decoding="async" width="1600" height="1048">
             <figcaption><span>Community</span><small>A place to belong</small></figcaption>
           </figure>
         </div>
@@ -284,6 +300,21 @@
               </select>
             </div>
           </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="visit-date">Preferred visit date <span>Optional</span></label>
+              <input id="visit-date" name="date" type="date">
+            </div>
+            <div class="field">
+              <label for="visit-time">Preferred time <span>Optional</span></label>
+              <select id="visit-time" name="time">
+                <option value="">Select a time</option>
+                <option>Morning (9:00–11:30)</option>
+                <option>Afternoon (12:00–3:00)</option>
+                <option>Late afternoon (3:00–5:00)</option>
+              </select>
+            </div>
+          </div>
           <div class="field">
             <label for="message">Anything we should know? <span>Optional</span></label>
             <textarea id="message" name="message" rows="4" placeholder="Learning goals, preferred visit time, questions…"></textarea>
@@ -353,6 +384,13 @@
       <p>Bandar Puteri Puchong, Malaysia</p>
     </div>
   </footer>
+
+  <nav class="mobile-action-bar" aria-label="Quick contact actions" data-mobile-actions>
+    <a class="mobile-action-whatsapp" href="https://wa.me/60129055069" target="_blank" rel="noopener">
+      <span aria-hidden="true">◉</span> WhatsApp
+    </a>
+    <a class="mobile-action-tour" href="#tour">Book a tour</a>
+  </nav>
 
   <div class="advisor" data-advisor>
     <div class="advisor-panel" aria-hidden="true" data-advisor-panel>
